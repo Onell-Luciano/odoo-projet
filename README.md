@@ -9,7 +9,10 @@ Module Odoo qui gère des abonnements payés par Mobile Money à Madagascar
 - Contrôle du numéro selon l'opérateur (`@api.constrains`) :
   Orange 032/037, MVola 034/038, Airtel 033
 - Cycle de vie : Brouillon → En attente de paiement → Payé (ou Annulé), via des boutons
-- Vues liste (couleurs par statut, total des montants) et formulaire avec barre de statut
+- Vues kanban (colonnes par statut), liste (couleurs, total) et formulaire avec barre de statut
+- Chatter : historique des modifications et activités (`mail.thread`, `tracking=True`)
+- Héritage de `res.partner` (`_inherit` + `xpath`) : bouton intelligent et onglet des abonnements sur la fiche client
+- Action planifiée (`ir.cron`) quotidienne qui annule les abonnements expirés
 
 ## Lancer en local
 Le module se trouve dans `addons/mm_subscription`. Pour le lancer :
