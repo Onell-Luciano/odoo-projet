@@ -1,0 +1,10 @@
+<odoo>
+    <data noupdate="1">
+        <record id="seq_mm_subscription" model="ir.sequence">
+            <field name="name">Abonnement Mobile Money</field>
+            <field name="code">mm.subscription</field>
+            <field name="prefix">ABO/%(year)s/</field>
+            <field name="padding">4</field>
+        </record>
+    </data>
+</odoo>
