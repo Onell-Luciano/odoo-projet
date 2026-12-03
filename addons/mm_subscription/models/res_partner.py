@@ -5,9 +5,11 @@ class ResPartner(models.Model):
     _inherit = 'res.partner'
 
     mm_subscription_ids = fields.One2many(
-        'mm.subscription', 'partner_id', string='Abonnements Mobile Money')
+        'mm.subscription', 'partner_id', string='Abonnements Mobile Money',
+        groups='mm_subscription.group_mm_user')
     mm_subscription_count = fields.Integer(
-        string="Nombre d'abonnements", compute='_compute_mm_subscription_count')
+        string="Nombre d'abonnements", compute='_compute_mm_subscription_count',
+        groups='mm_subscription.group_mm_user')
 
     def _compute_mm_subscription_count(self):
         for partner in self:

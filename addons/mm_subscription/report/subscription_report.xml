@@ -1,0 +1,64 @@
+<odoo>
+    <record id="action_report_mm_subscription" model="ir.actions.report">
+        <field name="name">Reçu d'abonnement</field>
+        <field name="model">mm.subscription</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mm_subscription.report_mm_subscription</field>
+        <field name="report_file">mm_subscription.report_mm_subscription</field>
+        <field name="print_report_name">'Recu - %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_mm_subscription"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_mm_subscription_document">
+        <t t-call="web.external_layout">
+            <t t-set="address">
+                <div t-field="doc.partner_id"
+                     t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True}'/>
+            </t>
+            <div class="page">
+                <h2>Reçu d'abonnement <span t-field="doc.name"/></h2>
+                <p t-if="doc.state != 'paid'" class="text-danger fw-bold">
+                    Abonnement non payé : ce document n'a pas valeur de reçu.
+                </p>
+
+                <table class="table table-sm mt-4">
+                    <tbody>
+                        <tr><th>Client</th><td><span t-field="doc.partner_id.name"/></td></tr>
+                        <tr><th>Formule</th><td><span t-field="doc.plan"/></td></tr>
+                        <tr><th>Période</th>
+                            <td>du <span t-field="doc.start_date"/> au <span t-field="doc.end_date"/></td></tr>
+                        <tr><th>Moyen de paiement</th>
+                            <td><span t-field="doc.operator"/> (<span t-field="doc.phone"/>)</td></tr>
+                        <tr t-if="doc.mvola_transaction_ref"><th>Transaction MVola</th>
+                            <td><span t-field="doc.mvola_transaction_ref"/></td></tr>
+                        <tr t-if="doc.invoice_id"><th>Facture</th>
+                            <td><span t-field="doc.invoice_id.name"/></td></tr>
+                        <tr><th>Statut</th><td><span t-field="doc.state"/></td></tr>
+                    </tbody>
+                </table>
+
+                <div class="row justify-content-end">
+                    <div class="col-5">
+                        <table class="table table-sm">
+                            <tr class="border-black fw-bold">
+                                <td>Montant payé</td>
+                                <td class="text-end"><span t-field="doc.amount"/></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <p class="mt-5 text-muted">Merci pour votre confiance.</p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_mm_subscription">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="mm_subscription.report_mm_subscription_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

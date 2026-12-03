@@ -5,6 +5,13 @@
             <field name="code">mm.subscription</field>
             <field name="prefix">ABO/%(year)s/</field>
             <field name="padding">4</field>
+            <!-- Partagée entre toutes les sociétés -->
+            <field name="company_id" eval="False"/>
         </record>
     </data>
+    <!-- Corrige les bases où la séquence a été créée liée à une société -->
+    <function model="ir.sequence" name="write">
+        <value eval="[ref('seq_mm_subscription')]"/>
+        <value eval="{'company_id': False}"/>
+    </function>
 </odoo>

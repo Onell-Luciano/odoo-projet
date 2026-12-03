@@ -1,0 +1,54 @@
+<odoo>
+    <record id="res_config_settings_view_form_mm" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mm_subscription</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Mobile Money" string="Mobile Money" name="mm_subscription"
+                     groups="mm_subscription.group_mm_manager">
+                    <block title="API MVola" name="mvola_api">
+                        <setting string="Environnement de test"
+                                 help="Utilise devapi.mvola.mg au lieu de l'API de production.">
+                            <field name="mm_mvola_sandbox"/>
+                        </setting>
+                        <setting string="Identifiants"
+                                 help="Clés de l'application créée sur le portail développeur MVola. Laisser vide pour confirmer les paiements à la main.">
+                            <div class="content-group">
+                                <div class="row mt-2">
+                                    <label for="mm_mvola_consumer_key" class="col-lg-4 o_light_label"/>
+                                    <field name="mm_mvola_consumer_key"/>
+                                </div>
+                                <div class="row">
+                                    <label for="mm_mvola_consumer_secret" class="col-lg-4 o_light_label"/>
+                                    <field name="mm_mvola_consumer_secret" password="True"/>
+                                </div>
+                                <div class="row">
+                                    <label for="mm_mvola_merchant_number" class="col-lg-4 o_light_label"/>
+                                    <field name="mm_mvola_merchant_number"/>
+                                </div>
+                                <div class="row">
+                                    <label for="mm_mvola_partner_name" class="col-lg-4 o_light_label"/>
+                                    <field name="mm_mvola_partner_name"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_mm_config_settings" model="ir.actions.act_window">
+        <field name="name">Paramètres</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'mm_subscription', 'bin_size': False}</field>
+    </record>
+
+    <menuitem id="menu_mm_config" name="Configuration" parent="menu_mm_root"
+              sequence="100" groups="mm_subscription.group_mm_manager"/>
+    <menuitem id="menu_mm_config_settings" name="Paramètres" parent="menu_mm_config"
+              action="action_mm_config_settings"/>
+</odoo>

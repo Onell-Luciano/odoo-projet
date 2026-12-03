@@ -1,0 +1,28 @@
+<odoo>
+    <record id="module_category_mm_subscription" model="ir.module.category">
+        <field name="name">Mobile Money</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <!-- Utilisateur : crée et suit les abonnements, ne peut ni supprimer ni confirmer un paiement -->
+    <record id="group_mm_user" model="res.groups">
+        <field name="name">Utilisateur</field>
+        <field name="category_id" ref="module_category_mm_subscription"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Responsable : tous les droits, confirme les paiements, voit les factures, configure l'API -->
+    <record id="group_mm_manager" model="res.groups">
+        <field name="name">Responsable</field>
+        <field name="category_id" ref="module_category_mm_subscription"/>
+        <field name="implied_ids" eval="[(4, ref('group_mm_user')), (4, ref('account.group_account_invoice'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Multi-société : on ne voit que les abonnements de ses sociétés -->
+    <record id="rule_mm_subscription_company" model="ir.rule">
+        <field name="name">Abonnements : multi-société</field>
+        <field name="model_id" ref="model_mm_subscription"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

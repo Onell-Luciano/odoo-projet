@@ -1,0 +1,10 @@
+<odoo>
+    <data noupdate="1">
+        <record id="product_mm_subscription" model="product.product">
+            <field name="name">Abonnement Mobile Money</field>
+            <field name="type">service</field>
+            <field name="list_price">10000</field>
+            <field name="taxes_id" eval="[Command.clear()]"/>
+        </record>
+    </data>
+</odoo>

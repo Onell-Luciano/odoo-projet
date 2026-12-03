@@ -6,14 +6,15 @@
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_view_mm_subscriptions" type="object"
+                <button groups="mm_subscription.group_mm_user" name="action_view_mm_subscriptions" type="object"
                         class="oe_stat_button" icon="fa-mobile">
                     <field name="mm_subscription_count" widget="statinfo"
                            string="Abonnements"/>
                 </button>
             </xpath>
             <xpath expr="//notebook" position="inside">
-                <page string="Abonnements Mobile Money" name="mm_subscriptions">
+                <page string="Abonnements Mobile Money" name="mm_subscriptions"
+                      groups="mm_subscription.group_mm_user">
                     <field name="mm_subscription_ids"
                            context="{'default_partner_id': id}">
                         <list>
@@ -21,6 +22,7 @@
                             <field name="operator"/>
                             <field name="plan"/>
                             <field name="amount" sum="Total"/>
+                            <field name="currency_id" column_invisible="1"/>
                             <field name="end_date"/>
                             <field name="state" widget="badge"
                                    decoration-success="state == 'paid'"

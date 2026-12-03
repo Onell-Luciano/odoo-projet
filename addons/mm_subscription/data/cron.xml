@@ -9,5 +9,15 @@
             <field name="interval_type">days</field>
             <field name="active">True</field>
         </record>
+
+        <record id="cron_mm_subscription_check_mvola" model="ir.cron">
+            <field name="name">Abonnements Mobile Money : vérifier les paiements MVola</field>
+            <field name="model_id" ref="model_mm_subscription"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_check_mvola_payments()</field>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="active">True</field>
+        </record>
     </data>
 </odoo>
